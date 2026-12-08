@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog produk dan pemesanan mudah melalui WhatsApp.">
+  <title>Katalog Toko | Belanja via WhatsApp</title>
+  <style>
+    :root{--green:#176b4d;--green2:#e9f4ee;--ink:#202923;--muted:#68756d;--line:#e5ebe7;--paper:#fbfdfb}
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+    a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+    header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:20px;font-weight:800;color:var(--green)}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}
+    .nav a.cta{background:var(--green);color:white;padding:11px 16px;border-radius:10px;font-weight:700;font-size:13px}
+    .hero{padding:58px 0 48px;background:linear-gradient(115deg,#eaf5ee,#f8fbf8)}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+    .eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}
+    h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:13px 0 16px;letter-spacing:-1.5px}
+    .hero p{color:var(--muted);line-height:1.7;max-width:560px;margin:0 0 24px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:700;cursor:pointer;display:inline-block}
+    .btn-primary{background:var(--green);color:white}.btn-light{background:white;color:var(--green);border:1px solid #d6e5db}
+    .hero-card{background:white;border:1px solid var(--line);padding:25px;border-radius:20px;box-shadow:0 12px 35px #183b2410}
+    .hero-card .symbol{font-size:46px}.hero-card strong{display:block;font-size:18px;margin:10px 0 5px}.hero-card span{color:var(--muted);font-size:13px;line-height:1.5}
+    section{padding:44px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+    h2{font-size:27px;margin:0 0 7px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:14px;margin:0}
+    .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.tools input,.tools select{border:1px solid var(--line);background:white;padding:12px 14px;border-radius:10px;font-size:14px;outline-color:var(--green)}
+    .tools input{flex:1;min-width:200px}.tools select{min-width:150px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}
+    .product:hover{transform:translateY(-3px);box-shadow:0 12px 25px #183b2410}
+    .photo{height:190px;background:var(--green2);display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden}
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .p-body{padding:16px}.tag{font-size:11px;color:var(--green);font-weight:800;background:var(--green2);padding:5px 8px;border-radius:20px;display:inline-block}
+    .p-body h3{font-size:17px;margin:11px 0 6px}.desc{font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+    .price{font-weight:800;font-size:17px}.order{background:var(--green);color:white;border:0;border-radius:9px;padding:10px 12px;font-weight:700;cursor:pointer}
+    .empty{padding:35px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+    .how{background:#f0f6f2}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+    .step{background:white;border:1px solid var(--line);border-radius:14px;padding:19px}.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green);font-weight:800}
+    .step h3{font-size:15px;margin:13px 0 7px}.step p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+    footer{padding:28px 0;background:#173d2e;color:#eaf5ee}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot small{color:#c2d8ca}
+    .wa-float{position:fixed;right:20px;bottom:20px;background:#1fa855;color:white;padding:14px 18px;border-radius:30px;font-weight:800;box-shadow:0 8px 25px #0002;z-index:6}
+    @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-card{display:none}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.section-head{display:block}.section-head .sub{margin-top:7px}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.photo{height:220px}.nav{height:64px}.brand{font-size:17px}.nav a.cta{padding:10px 12px}.foot{display:block}.foot small{display:block;margin-top:8px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">TOKO KAMU <small>Katalog produk online</small></a>
+  <a class="cta" id="topWa" href="#" target="_blank" rel="noopener">Hubungi WhatsApp</a>
+</div></header>
+<main>
+  <div class="hero"><div class="wrap hero-grid">
+    <div><div class="eyebrow">Belanja praktis & mudah</div>
+      <h1>Temukan produk<br>favoritmu di sini.</h1>
+      <p>Lihat katalog produk, pilih barang yang kamu suka, lalu pesan langsung melalui WhatsApp. Kami siap membantu!</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#produk">Lihat Katalog</a><a class="btn btn-light" id="heroWa" href="#" target="_blank" rel="noopener">Tanya Penjual</a></div>
+    </div>
+    <div class="hero-card"><div class="symbol">🛍️</div><strong>Pilih. Chat. Pesan.</strong><span>Pemesanan dilakukan langsung dengan penjual melalui WhatsApp tanpa perlu membuat akun.</span></div>
+  </div></div>
+  <section id="produk"><div class="wrap">
+    <div class="section-head"><div><h2>Katalog Produk</h2><p class="sub">Pilih produk dan tekan tombol pesan untuk menghubungi kami.</p></div></div>
+    <div class="tools"><input id="search" type="search" placeholder="Cari nama produk..."><select id="category"><option value="">Semua kategori</option></select></div>
+    <div class="grid" id="products"></div>
+  </div></section>
+  <section class="how"><div class="wrap"><h2>Cara Pemesanan</h2><p class="sub">Hanya tiga langkah sederhana.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Pilih produk</h3><p>Temukan barang yang kamu inginkan dari katalog.</p></div>
+      <div class="step"><div class="num">2</div><h3>Tekan tombol pesan</h3><p>WhatsApp akan terbuka dengan pesan produk yang sudah disiapkan.</p></div>
+      <div class="step"><div class="num">3</div><h3>Konfirmasi pesanan</h3><p>Diskusikan jumlah, ongkir, pembayaran, dan pengiriman dengan penjual.</p></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>TOKO KAMU</strong><br><small>Terima kasih sudah berkunjung.</small></div><small>© <span id="year"></span> Toko Kamu</small></div></footer>
+<a class="wa-float" id="floatWa" href="#" target="_blank" rel="noopener">☏ WhatsApp</a>
+<script>
+/* ================= PENGATURAN TOKO =================
+   1. Ganti nomorWhatsApp dengan nomor WhatsApp bisnis.
+   2. Gunakan kode negara 62, tanpa tanda +, spasi, atau angka 0 di depan.
+   Contoh: 081234567890 menjadi 6281234567890.
+   3. Ubah daftar produk di bawah sesuai barang yang dijual.
+*/
+const nomorWhatsApp = "6281234567890";
+const namaToko = "Toko Kamu";
+const produk = [
+  {nama:"Produk Contoh 1", kategori:"Aksesoris", harga:25000, deskripsi:"Tulis deskripsi singkat produk di sini.", emoji:"🎁", gambar:""},
+  {nama:"Produk Contoh 2", kategori:"Perlengkapan", harga:35000, deskripsi:"Jelaskan keunggulan atau ukuran produk.", emoji:"🛍️", gambar:""},
+  {nama:"Produk Contoh 3", kategori:"Aksesoris", harga:15000, deskripsi:"Tambahkan informasi produk agar pembeli paham.", emoji:"✨", gambar:""}
+];
+const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+const waLink = msg => `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(msg)}`;
+function setLinks(){
+  const msg=`Halo ${namaToko}, saya ingin bertanya tentang produk yang dijual.`;
+  ["topWa","heroWa","floatWa"].forEach(id=>document.getElementById(id).href=waLink(msg));
+}
+function render(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const cat=document.getElementById("category").value;
+  const list=produk.filter(p=>(p.nama.toLowerCase().includes(q)||p.deskripsi.toLowerCase().includes(q))&&(!cat||p.kategori===cat));
+  const root=document.getElementById("products");
+  if(!list.length){root.innerHTML='<div class="empty">Produk tidak ditemukan.</div>';return;}
+  root.innerHTML=list.map(p=>{
+    const original=produk.indexOf(p);
+    const visual=p.gambar?`<img src="${p.gambar}" alt="${p.nama}">`:p.emoji;
+    return `<article class="product"><div class="photo">${visual}</div><div class="p-body"><span class="tag">${p.kategori}</span><h3>${p.nama}</h3><div class="desc">${p.deskripsi}</div><div class="price-row"><span class="price">${rupiah(p.harga)}</span><button class="order" onclick="pesan(${original})">Pesan</button></div></div></article>`;
+  }).join("");
+}
+function pesan(i){
+  const p=produk[i];
+  const msg=`Halo ${namaToko}, saya ingin memesan:\n\nProduk: ${p.nama}\nHarga: ${rupiah(p.harga)}\n\nApakah stok tersedia?`;
+  window.open(waLink(msg),"_blank");
+}
+const cats=[...new Set(produk.map(p=>p.kategori))];
+
+cats.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;document.getElementById("category").appendChild(o)});
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("category").addEventListener("change",render);
+document.getElementById("year").textContent=new Date().getFullYear();
+setLinks();render();
+</script>
+</body></html>
